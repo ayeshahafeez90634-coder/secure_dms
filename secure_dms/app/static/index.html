@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Document Vault</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>🔐 Secure Document Vault</h1>
+    <nav id="nav" hidden>
+      <span id="who"></span>
+      <button type="button" id="tab-docs">Documents</button>
+      <button type="button" id="tab-admin" hidden>Admin</button>
+      <button type="button" id="tab-account">Account</button>
+      <button type="button" id="btn-logout" class="secondary">Log out</button>
+    </nav>
+  </header>
+  <main>
+    <div id="msg" role="status" aria-live="polite"></div>
+
+    <section id="auth">
+      <div class="cards">
+        <form id="login-form" class="card">
+          <h2>Log in</h2>
+          <label>Username <input name="username" autocomplete="username" required maxlength="32"></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Log in</button>
+        </form>
+        <form id="register-form" class="card">
+          <h2>Create account</h2>
+          <label>Username <input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></label>
+          <label>Password (12+ characters) <input name="password" type="password" autocomplete="new-password" required minlength="12"></label>
+          <button type="submit">Register</button>
+          <p class="hint">Your password protects your encryption key. If you forget it, your documents cannot be recovered.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="docs" hidden>
+      <form id="upload-form" class="card row">
+        <input type="file" name="file" required>
+        <button type="submit">Upload (encrypted)</button>
+      </form>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Name</th><th>Owner</th><th>Size</th><th>Your role</th><th>Uploaded</th><th>Actions</th></tr></thead>
+        <tbody id="doc-rows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="admin" hidden>
+      <h2>Users</h2>
+      <div class="tablewrap"><table><thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Created</th><th>Status</th><th></th></tr></thead><tbody id="user-rows"></tbody></table></div>
+      <h2>Documents (metadata only — admins cannot read contents)</h2>
+      <div class="tablewrap"><table><thead><tr><th>ID</th><th>Owner</th><th>Size</th><th>Grants</th><th>Created</th><th></th></tr></thead><tbody id="admindoc-rows"></tbody></table></div>
+      <h2>Suspicious activity <span class="hint">(last 24 hours, from the audit trail)</span></h2>
+      <div class="row"><button type="button" id="btn-suspicious">Refresh</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Severity</th><th>Rule</th><th>Subject</th><th>Count</th><th>First seen</th><th>Last seen</th><th>What it may mean</th></tr></thead><tbody id="suspicious-rows"></tbody></table></div>
+      <h2>Audit trail <span id="chain" class="pill"></span></h2>
+      <form id="audit-form" class="row">
+        <input name="action" placeholder="Filter by action (e.g. access_denied)">
+        <select name="outcome"><option value="">any outcome</option><option>success</option><option>denied</option><option>failure</option></select>
+        <button type="submit">Search</button>
+      </form>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Outcome</th><th>IP</th><th>Detail</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+    </section>
+
+    <section id="account" hidden>
+      <form id="pw-form" class="card">
+        <h2>Change password</h2>
+        <label>Current password <input name="old" type="password" autocomplete="current-password" required></label>
+        <label>New password <input name="new" type="password" autocomplete="new-password" required minlength="12"></label>
+        <button type="submit">Change password</button>
+        <p class="hint">You will be logged out everywhere. Your existing document access is preserved.</p>
+      </form>
+    </section>
+  </main>
+  <dialog id="dlg"></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

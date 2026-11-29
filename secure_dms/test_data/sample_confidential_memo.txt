@@ -1,0 +1,4 @@
+DEMO DATA - NOT REAL.
+Memo: Project Falcon kickoff.
+This file is dummy content used to demonstrate encryption, sharing and revocation.
+It contains no real personal, company or credential information.

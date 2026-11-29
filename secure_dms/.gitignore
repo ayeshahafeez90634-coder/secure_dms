@@ -1,0 +1,16 @@
+# --- NEVER commit these: they contain secrets or user data ---
+instance/
+*.sqlite3
+*.db
+*.key
+.env
+
+# --- environment / build artefacts ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+*.zip

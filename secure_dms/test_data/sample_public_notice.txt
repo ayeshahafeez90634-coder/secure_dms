@@ -1,0 +1,3 @@
+DEMO DATA - NOT REAL.
+Notice: the library will be closed on a fictional holiday.
+Dummy content for testing upload, download and integrity verification.
